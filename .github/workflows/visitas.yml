@@ -1,9 +1,12 @@
 name: Datos de visitas (Web de Preventores)
 
 on:
-  # Sin horario propio de GitHub: los horarios programados de GitHub se demoraban
-  # horas o se salteaban. La corrida la lanza cron-job.org (lunes a viernes 8:30,
-  # 13:30 y 17:30, hora de Buenos Aires) o el botón del celular, con workflow_dispatch.
+  # Horario propio de GitHub (lunes a viernes 7:07, 12:07 y 16:07, hora de Buenos Aires;
+  # en UTC son 10:07, 15:07 y 19:07). GitHub a veces se demora: por eso corre unas 2 horas
+  # antes que la tarea de Claude (9:05, 14:05 y 18:05), que acepta datos de hasta 6 horas.
+  schedule:
+    - cron: "7 10,15,19 * * 1-5"
+  # Corrida manual: botón del celular o Actions → Run workflow.
   workflow_dispatch:
     inputs:
       solo_probar:
